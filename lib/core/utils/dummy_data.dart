@@ -1,0 +1,318 @@
+import 'package:aplikasi_lms/models/course_model.dart';
+import 'package:aplikasi_lms/models/announcement_model.dart';
+import 'package:aplikasi_lms/models/notification_model.dart';
+import 'package:aplikasi_lms/models/user_model.dart';
+
+class DummyData {
+  // Dummy User
+  static final User currentUser = User(
+    id: '1',
+    name: 'Riefka Maulida',
+    email: 'riefka.maulida@uim.ac.id',
+    nim: '123456789',
+    department: 'Teknik Informatika',
+    profileImageUrl: '',
+    phoneNumber: '081259610000',
+    bio: 'Mahasiswa semester 7 yang tertarik dengan mobile development',
+  );
+
+  // Dummy Courses
+  static final List<Course> courses = [
+    Course(
+      id: '1',
+      title: 'Flutter Fundamentals',
+      description: 'Belajar dasar-dasar Flutter untuk membuat aplikasi mobile yang indah',
+      instructor: 'Dr. Ahmad Wijaya',
+      imageUrl: 'https://via.placeholder.com/300x200?text=Flutter',
+      totalModules: 8,
+      completedModules: 5,
+      rating: 4.8,
+      students: 342,
+      modules: [
+        CourseModule(
+          id: 'm1',
+          title: 'Pengenalan Flutter',
+          description: 'Memahami konsep dasar Flutter dan setup environment',
+          duration: 45,
+          isCompleted: true,
+          materials: ['Video Tutorial', 'Slide Presentasi', 'Kode Contoh'],
+        ),
+        CourseModule(
+          id: 'm2',
+          title: 'Widget Basics',
+          description: 'Mempelajari widget fundamental di Flutter',
+          duration: 60,
+          isCompleted: true,
+          materials: ['Video Tutorial', 'Praktik Langsung', 'Quiz'],
+        ),
+        CourseModule(
+          id: 'm3',
+          title: 'Stateful vs Stateless',
+          description: 'Perbedaan dan kapan menggunakan widget stateful',
+          duration: 50,
+          isCompleted: true,
+          materials: ['Video Tutorial', 'Dokumentasi'],
+        ),
+        CourseModule(
+          id: 'm4',
+          title: 'Navigation & Routing',
+          description: 'Implementasi navigasi di aplikasi Flutter',
+          duration: 55,
+          isCompleted: true,
+          materials: ['Video Tutorial', 'Praktik Langsung'],
+        ),
+        CourseModule(
+          id: 'm5',
+          title: 'State Management',
+          description: 'Mengelola state dengan Provider dan Bloc',
+          duration: 75,
+          isCompleted: true,
+          materials: ['Video Tutorial', 'Kode Contoh'],
+        ),
+        CourseModule(
+          id: 'm6',
+          title: 'API Integration',
+          description: 'Mengintegrasikan API REST ke aplikasi Flutter',
+          duration: 60,
+          isCompleted: false,
+          materials: ['Video Tutorial', 'Dokumentasi API'],
+        ),
+        CourseModule(
+          id: 'm7',
+          title: 'Database Local',
+          description: 'Menggunakan SQLite dan shared preferences',
+          duration: 55,
+          isCompleted: false,
+          materials: ['Video Tutorial'],
+        ),
+        CourseModule(
+          id: 'm8',
+          title: 'Publishing App',
+          description: 'Publish aplikasi ke Google Play dan App Store',
+          duration: 40,
+          isCompleted: false,
+          materials: ['Dokumentasi', 'Tutorial Langkah'],
+        ),
+      ],
+    ),
+    Course(
+      id: '2',
+      title: 'Dart Programming',
+      description: 'Master pemrograman Dart dari pemula hingga advanced',
+      instructor: 'Prof. Siti Nurhaliza',
+      imageUrl: 'https://via.placeholder.com/300x200?text=Dart',
+      totalModules: 10,
+      completedModules: 3,
+      rating: 4.6,
+      students: 256,
+      modules: [
+        CourseModule(
+          id: 'm1',
+          title: 'Syntax Dart',
+          description: 'Pelajari syntax dasar bahasa pemrograman Dart',
+          duration: 50,
+          isCompleted: true,
+          materials: ['Video', 'Dokumentasi'],
+        ),
+        CourseModule(
+          id: 'm2',
+          title: 'OOP Concepts',
+          description: 'Object-Oriented Programming di Dart',
+          duration: 65,
+          isCompleted: true,
+          materials: ['Video', 'Praktik'],
+        ),
+        CourseModule(
+          id: 'm3',
+          title: 'Functional Programming',
+          description: 'Functional programming paradigm di Dart',
+          duration: 60,
+          isCompleted: true,
+          materials: ['Video', 'Kode Contoh'],
+        ),
+        CourseModule(
+          id: 'm4',
+          title: 'Async & Await',
+          description: 'Pemrograman asynchronous dengan Dart',
+          duration: 55,
+          isCompleted: false,
+          materials: ['Video', 'Tutorial'],
+        ),
+        CourseModule(
+          id: 'm5',
+          title: 'Streams',
+          description: 'Bekerja dengan Streams di Dart',
+          duration: 50,
+          isCompleted: false,
+          materials: ['Video'],
+        ),
+      ],
+    ),
+    Course(
+      id: '3',
+      title: 'UI/UX Design Principles',
+      description: 'Desain interface yang user-friendly dan menarik',
+      instructor: 'Maya Kusuma',
+      imageUrl: 'https://via.placeholder.com/300x200?text=UI+UX',
+      totalModules: 6,
+      completedModules: 2,
+      rating: 4.9,
+      students: 512,
+      modules: [
+        CourseModule(
+          id: 'm1',
+          title: 'Design Thinking',
+          description: 'Pendekatan design thinking untuk problem solving',
+          duration: 45,
+          isCompleted: true,
+          materials: ['Video', 'Case Studies'],
+        ),
+        CourseModule(
+          id: 'm2',
+          title: 'Color & Typography',
+          description: 'Memilih warna dan font yang tepat',
+          duration: 40,
+          isCompleted: true,
+          materials: ['Video', 'Resources'],
+        ),
+        CourseModule(
+          id: 'm3',
+          title: 'User Research',
+          description: 'Melakukan riset user yang efektif',
+          duration: 55,
+          isCompleted: false,
+          materials: ['Video', 'Template'],
+        ),
+      ],
+    ),
+    Course(
+      id: '4',
+      title: 'Backend dengan Node.js',
+      description: 'Membangun backend scalable dengan Node.js dan Express',
+      instructor: 'Ricky Pratama',
+      imageUrl: 'https://via.placeholder.com/300x200?text=Node.js',
+      totalModules: 9,
+      completedModules: 1,
+      rating: 4.5,
+      students: 198,
+      modules: [],
+    ),
+  ];
+
+  // Dummy Announcements
+  static final List<Announcement> announcements = [
+    Announcement(
+      id: '1',
+      title: '🚨 PENGUMUMAN PENTING: Perubahan Jadwal Kuliah!',
+      content:
+          'Assalamualaikum Warahmatullahi Wabarakatuh,\n\nMahasiswa/i tercinta,\n\nDengan ini kami informasikan bahwa terjadi perubahan jadwal kuliah untuk mata kuliah **Flutter Fundamentals**. Kelas yang tadinya hari Selasa pukul 10:00 WIB akan dipindahkan ke hari Rabu pukul 13:00 WIB mulai minggu depan.\n\nMohon untuk konfirmasi kehadiran Anda melalui portal akademik. Jika ada pertanyaan, silakan hubungi dosen pengampu mata kuliah.\n\nTerima kasih atas perhatiannya.\n\nWassalamualaikum Warahmatullahi Wabarakatuh,\n\nDr. Ahmad Wijaya\nDosen Pengampu',
+      preview: 'Perubahan jadwal kuliah Flutter Fundamentals dari Selasa ke Rabu pukul 13:00 WIB.',
+      author: 'Dr. Ahmad Wijaya',
+      createdAt: DateTime.now().subtract(Duration(hours: 2)),
+      category: 'Important',
+      attachments: [],
+    ),
+    Announcement(
+      id: '2',
+      title: '📅 JADWAL UAS SEMESTER GANJIL 2024/2025',
+      content:
+          'Halo Mahasiswa/i!\n\nUjian Akhir Semester (UAS) untuk semester ganjil tahun akademik 2024/2025 akan dilaksanakan pada tanggal **20 Januari hingga 10 Februari 2025**.\n\n📋 **Informasi Penting:**\n• Pendaftaran peserta ujian dimulai tanggal 5 Januari 2025\n• Pastikan NIM dan data pribadi sudah terupdate\n• Persiapkan kartu ujian dan alat tulis\n\nUntuk informasi jadwal detail per mata kuliah, silakan hubungi bagian akademik atau cek portal akademik.\n\nSemoga sukses dalam UAS! 💪\n\nSalam,\nBagian Akademik',
+      preview: 'Jadwal UAS semester ganjil 2024/2025 akan dilaksanakan 20 Januari - 10 Februari 2025.',
+      author: 'Bagian Akademik',
+      createdAt: DateTime.now().subtract(Duration(days: 1)),
+      category: 'Important',
+      attachments: ['jadwal_uas.pdf', 'panduan_ujian.pdf'],
+    ),
+    Announcement(
+      id: '3',
+      title: '🎯 WORKSHOP FLUTTER ADVANCED - LIMITED SEATS!',
+      content:
+          'Hey Tech Enthusiasts! 🚀\n\nKami dengan bangga mengumumkan workshop eksklusif **Flutter Advanced** yang akan diadakan pada:\n\n📅 **Tanggal:** 15 Januari 2025\n🕐 **Waktu:** 09:00 - 16:00 WIB\n📍 **Lokasi:** Lab Komputer Blok A\n\n🎓 **Yang akan dipelajari:**\n• Advanced State Management\n• Performance Optimization\n• Custom Animations\n• Integration dengan Native Features\n\n👨‍💼 **Pembicara:** Tim Developer dari perusahaan teknologi terkemuka!\n\n⚡ **Kuota Terbatas:** Hanya 30 peserta!\n💰 **Gratis** untuk mahasiswa aktif!\n\nDaftar sekarang melalui link di bawah ini sebelum kehabisan!\n\n#FlutterWorkshop #TechEvent #MobileDevelopment',
+      preview: 'Workshop Flutter Advanced dengan kuota terbatas 30 peserta, gratis untuk mahasiswa aktif.',
+      author: 'Himpunan Mahasiswa Teknik',
+      createdAt: DateTime.now().subtract(Duration(days: 3)),
+      category: 'Event',
+      attachments: ['poster_workshop.jpg', 'form_pendaftaran.pdf', 'materi_workshop.pdf'],
+    ),
+    Announcement(
+      id: '4',
+      title: '🎓 BEASISWA AKADEMIK 2025 - Kesempatan Emas!',
+      content:
+          'Mahasiswa Berprestasi, Perhatian! 🌟\n\nPendaftaran **Beasiswa Akademik Tahun 2025** telah resmi dibuka! 🎉\n\n💰 **Nilai Beasiswa:**\n• Beasiswa Penuh: Rp 12.000.000/tahun\n• Beasiswa Parsial: Rp 6.000.000/tahun\n\n📋 **Persyaratan:**\n• IPK minimal 3.50\n• Aktif dalam kegiatan kemahasiswaan\n• Tidak menerima beasiswa dari sumber lain\n• Berkelakuan baik\n\n📅 **Timeline:**\n• Pendaftaran: 1 Desember - 31 Desember 2024\n• Seleksi: Januari 2025\n• Pengumuman: Februari 2025\n\nSyarat dan ketentuan lengkap dapat dilihat pada dokumen terlampir. Jangan lewatkan kesempatan ini!\n\n#Beasiswa2025 #MahasiswaBerprestasi #Pendidikan',
+      preview: 'Pendaftaran Beasiswa Akademik 2025 telah dibuka dengan nilai hingga Rp 12.000.000/tahun.',
+      author: 'Biro Beasiswa',
+      createdAt: DateTime.now().subtract(Duration(days: 5)),
+      category: 'Opportunity',
+      attachments: ['syarat_beasiswa.pdf', 'formulir_pendaftaran.pdf', 'panduan_beasiswa.pdf'],
+    ),
+    Announcement(
+      id: '5',
+      title: '🏆 LOMBA UI/UX DESIGN COMPETITION 2025',
+      content:
+          'Designers of Tomorrow! 🎨\n\nHimpunan Mahasiswa Teknik Informatika dengan bangga mempersembahkan:\n\n**UI/UX DESIGN COMPETITION 2025**\n\n🏆 **Hadiah Total:** Rp 15.000.000\n• Juara 1: Rp 7.000.000 + Sertifikat\n• Juara 2: Rp 5.000.000 + Sertifikat\n• Juara 3: Rp 3.000.000 + Sertifikat\n\n📱 **Tema:** "Digital Innovation for Education"\n\n📅 **Timeline:**\n• Pendaftaran: 1 Januari - 28 Februari 2025\n• Submission: 1 - 15 Maret 2025\n• Final Presentasi: 20 Maret 2025\n\n💡 **Kategori:**\n• Mobile App Design\n• Web App Design\n• Educational Platform Design\n\nPersiapkan kreativitasmu dan buktikan kemampuan design-mu! 🚀\n\n#UIDesign #UXDesign #DesignCompetition',
+      preview: 'Lomba UI/UX Design Competition 2025 dengan total hadiah Rp 15.000.000.',
+      author: 'HMTI UIM',
+      createdAt: DateTime.now().subtract(Duration(days: 7)),
+      category: 'Event',
+      attachments: ['poster_lomba.jpg', 'guidebook_lomba.pdf', 'form_pendaftaran_lomba.pdf'],
+    ),
+    Announcement(
+      id: '6',
+      title: '📚 DISKON 50% untuk Buku Programming!',
+      content:
+          'Book Lovers & Code Enthusiasts! 📖💻\n\nPerpustakaan UIM memberikan diskon spesial untuk buku programming!\n\n🔥 **Diskon 50%** untuk:\n• Flutter Development Books\n• Dart Programming\n• Mobile App Development\n• UI/UX Design Books\n\n⏰ **Periode:** 1 - 31 Januari 2025\n📍 **Lokasi:** Perpustakaan Pusat UIM\n\n📋 **Syarat:**\n• Mahasiswa aktif UIM\n• Tunjukkan KTM\n• Limited stock!\n\nJangan lewatkan kesempatan ini untuk memperkaya koleksi buku programmingmu! 📚\n\n#DiskonBuku #ProgrammingBooks #PerpustakaanUIM',
+      preview: 'Diskon 50% untuk buku programming di Perpustakaan UIM selama Januari 2025.',
+      author: 'Perpustakaan UIM',
+      createdAt: DateTime.now().subtract(Duration(days: 10)),
+      category: 'Academic',
+      attachments: ['daftar_buku_diskon.pdf'],
+    ),
+  ];
+
+  // Dummy Notifications
+  static final List<AppNotification> notifications = [
+    AppNotification(
+      id: '1',
+      title: 'Tugas Baru: Flutter Fundamentals',
+      message: 'Tugas baru telah diberikan untuk modul Widget Basics. Kerjakan sebelum 15 Januari 2025.',
+      createdAt: DateTime.now().subtract(Duration(minutes: 30)),
+      isRead: false,
+      type: 'course',
+      actionRoute: '/course/1',
+    ),
+    AppNotification(
+      id: '2',
+      title: 'Quiz Dart Programming Tersedia',
+      message: 'Quiz untuk modul OOP Concepts sekarang tersedia. Jawab quiz untuk mengecek pemahaman Anda.',
+      createdAt: DateTime.now().subtract(Duration(hours: 2)),
+      isRead: false,
+      type: 'course',
+      actionRoute: '/course/2',
+    ),
+    AppNotification(
+      id: '3',
+      title: 'Pengumuman Baru',
+      message: 'Ada pengumuman terbaru dari Dr. Ahmad Wijaya tentang perubahan jadwal kelas.',
+      createdAt: DateTime.now().subtract(Duration(hours: 3)),
+      isRead: true,
+      type: 'announcement',
+      actionRoute: '/announcement/1',
+    ),
+    AppNotification(
+      id: '4',
+      title: 'Nilai Ujian Tersedia',
+      message: 'Nilai ujian untuk mata kuliah UI/UX Design Principles sudah dirilis. Cek nilai Anda sekarang.',
+      createdAt: DateTime.now().subtract(Duration(days: 1)),
+      isRead: true,
+      type: 'system',
+    ),
+    AppNotification(
+      id: '5',
+      title: 'Sistem Maintenance',
+      message: 'Sistem akan melakukan maintenance pada tanggal 20 Januari 2025 pukul 22:00 WIB.',
+      createdAt: DateTime.now().subtract(Duration(days: 2)),
+      isRead: true,
+      type: 'system',
+    ),
+  ];
+}
