@@ -4,7 +4,6 @@ import 'package:aplikasi_lms/core/utils/dummy_data.dart';
 import 'package:aplikasi_lms/widgets/custom_button.dart';
 import 'package:aplikasi_lms/widgets/custom_card.dart';
 import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({Key? key}) : super(key: key);
@@ -14,14 +13,14 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  File? _selectedImage;
+  XFile? _selectedImage;
   final ImagePicker _picker = ImagePicker();
 
   Future<void> _pickImage() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
       setState(() {
-        _selectedImage = File(image.path);
+        _selectedImage = image;
       });
     }
   }
@@ -38,87 +37,134 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               // Header
               Container(
-                color: AppColors.primary,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [AppColors.primary, AppColors.primaryDark],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
                 padding: EdgeInsets.all(20),
-                child: Column(
+                child: Stack(
                   children: [
-                    // Avatar
-                    GestureDetector(
-                      onTap: _pickImage,
-                      child: Stack(
-                        children: [
-                          Container(
-                            width: 100,
-                            height: 100,
-                            decoration: BoxDecoration(
-                              color: AppColors.white,
-                              borderRadius: BorderRadius.circular(50),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black12,
-                                  blurRadius: 8,
-                                ),
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(50),
-                              child: _selectedImage != null
-                                  ? Image.file(
-                                      _selectedImage!,
-                                      fit: BoxFit.cover,
-                                    )
-                                  : Image.asset(
-                                      user.profileImageUrl,
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (context, error, stackTrace) {
-                                        return Center(
-                                          child: Icon(
-                                            Icons.person,
-                                            size: 50,
-                                            color: AppColors.primary,
-                                          ),
-                                        );
-                                      },
+                    // Decorative icons
+                    Positioned(
+                      top: 10,
+                      left: 10,
+                      child: Icon(
+                        Icons.star,
+                        size: 20,
+                        color: AppColors.white.withOpacity(0.3),
+                      ),
+                    ),
+                    Positioned(
+                      top: 50,
+                      right: 20,
+                      child: Icon(
+                        Icons.book,
+                        size: 24,
+                        color: AppColors.white.withOpacity(0.3),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 30,
+                      left: 30,
+                      child: Icon(
+                        Icons.school,
+                        size: 18,
+                        color: AppColors.white.withOpacity(0.3),
+                      ),
+                    ),
+                    Column(
+                      children: [
+                        // Avatar
+                        GestureDetector(
+                          onTap: _pickImage,
+                          child: Stack(
+                            children: [
+                              Container(
+                                width: 100,
+                                height: 100,
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(50),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black12,
+                                      blurRadius: 8,
                                     ),
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            right: 0,
-                            child: Container(
-                              width: 30,
-                              height: 30,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary,
-                                borderRadius: BorderRadius.circular(15),
-                                border: Border.all(color: AppColors.white, width: 2),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(50),
+                                  child: _selectedImage != null
+                                      ? Image.network(
+                                          _selectedImage!.path,
+                                          fit: BoxFit.cover,
+                                          errorBuilder: (context, error, stackTrace) {
+                                            return Center(
+                                              child: Icon(
+                                                Icons.person,
+                                                size: 50,
+                                                color: AppColors.primary,
+                                              ),
+                                            );
+                                          },
+                                        )
+                                      : Image.asset(
+                                          user.profileImageUrl,
+                                          fit: BoxFit.cover,
+                                          errorBuilder: (context, error, stackTrace) {
+                                            return Center(
+                                              child: Icon(
+                                                Icons.person,
+                                                size: 50,
+                                                color: AppColors.primary,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                ),
                               ),
-                              child: Icon(
-                                Icons.camera_alt,
-                                color: AppColors.white,
-                                size: 16,
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  width: 30,
+                                  height: 30,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius: BorderRadius.circular(15),
+                                    border: Border.all(color: AppColors.white, width: 2),
+                                  ),
+                                  child: Icon(
+                                    Icons.camera_alt,
+                                    color: AppColors.white,
+                                    size: 16,
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 16),
-                    // User Info
-                    Text(
-                      user.name,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      user.department,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.white.withOpacity(0.9),
-                      ),
+                        ),
+                        SizedBox(height: 16),
+                        // User Info
+                        Text(
+                          user.name,
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          user.department,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.white.withOpacity(0.9),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

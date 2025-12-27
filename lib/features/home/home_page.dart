@@ -13,170 +13,203 @@ class HomePage extends StatelessWidget {
     final activeCourses = courses.where((c) => !c.isCompleted).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            // App Bar
-            SliverAppBar(
-              backgroundColor: AppColors.primary,
-              elevation: 0,
-              pinned: false,
-              flexibleSpace: FlexibleSpaceBar(
-                title: Text('Beranda'),
-                centerTitle: false,
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [AppColors.background, AppColors.background.withOpacity(0.8)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: Stack(
+          children: [
+            // Floating decorative icons
+            Positioned(
+              top: 100,
+              left: 50,
+              child: Icon(
+                Icons.star,
+                size: 24,
+                color: AppColors.primary.withOpacity(0.1),
               ),
-              actions: [
-                Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Center(
-                    child: Text(
-                      '${DummyData.notifications.where((n) => !n.isRead).length}',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.bold,
+            ),
+            Positioned(
+              top: 200,
+              right: 30,
+              child: Icon(
+                Icons.book,
+                size: 32,
+                color: AppColors.primary.withOpacity(0.1),
+              ),
+            ),
+            Positioned(
+              bottom: 300,
+              left: 20,
+              child: Icon(
+                Icons.school,
+                size: 28,
+                color: AppColors.primary.withOpacity(0.1),
+              ),
+            ),
+            SafeArea(
+              child: CustomScrollView(
+                slivers: [
+              // App Bar
+              SliverAppBar(
+                backgroundColor: AppColors.primary,
+                elevation: 0,
+                pinned: false,
+                flexibleSpace: FlexibleSpaceBar(
+                  title: Text('Beranda'),
+                  centerTitle: false,
+                ),
+                actions: [
+                  IconButton(
+                    icon: Icon(Icons.notifications_outlined),
+                    onPressed: () {
+                      // Navigate to notifications
+                    },
+                    tooltip: 'Notifications',
+                  ),
+                ],
+              ),
+              // Content
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Greeting Card
+                    Padding(
+                      padding: EdgeInsets.all(16),
+                      child: CustomCard(
+                        backgroundColor: AppColors.primary,
+                        padding: EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Selamat Pagi, ${user.name.split(' ')[0]}! 👋',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineSmall
+                                  ?.copyWith(
+                                    color: AppColors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              'Anda memiliki ${activeCourses.length} kelas yang sedang berlangsung',
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: AppColors.white.withOpacity(0.9),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                )
-              ],
-            ),
-            // Content
-            SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Greeting Card
-                  Padding(
-                    padding: EdgeInsets.all(16),
-                    child: CustomCard(
-                      backgroundColor: AppColors.primary,
-                      padding: EdgeInsets.all(20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    // Quick Stats
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
                         children: [
-                          Text(
-                            'Selamat Pagi, ${user.name.split(' ')[0]}! 👋',
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineSmall
-                                ?.copyWith(
-                                  color: AppColors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                          Expanded(
+                            child: CustomCard(
+                              padding: EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(Icons.book_outlined,
+                                      color: AppColors.primary, size: 28),
+                                  SizedBox(height: 8),
+                                  Text(
+                                    '${courses.length}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                  ),
+                                  Text(
+                                    'Kelas Aktif',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                          SizedBox(height: 8),
-                          Text(
-                            'Anda memiliki ${activeCourses.length} kelas yang sedang berlangsung',
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColors.white.withOpacity(0.9),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: CustomCard(
+                              padding: EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(Icons.check_circle_outline,
+                                      color: AppColors.success, size: 28),
+                                  SizedBox(height: 8),
+                                  Text(
+                                    '${courses.where((c) => c.isCompleted).length}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                  ),
+                                  Text(
+                                    'Selesai',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                  // Quick Stats
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: CustomCard(
-                            padding: EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Icon(Icons.book_outlined,
-                                    color: AppColors.primary, size: 28),
-                                SizedBox(height: 8),
-                                Text(
-                                  '${courses.length}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                ),
-                                Text(
-                                  'Kelas Aktif',
-                                  style:
-                                      Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
+                    SizedBox(height: 24),
+                    // Section Title
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        'Kelas Terbaru',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
                             ),
-                          ),
-                        ),
-                        SizedBox(width: 12),
-                        Expanded(
-                          child: CustomCard(
-                            padding: EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Icon(Icons.check_circle_outline,
-                                    color: AppColors.success, size: 28),
-                                SizedBox(height: 8),
-                                Text(
-                                  '${courses.where((c) => c.isCompleted).length}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                ),
-                                Text(
-                                  'Selesai',
-                                  style:
-                                      Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 24),
-                  // Section Title
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      'Kelas Terbaru',
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineSmall
-                          ?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                ],
-              ),
-            ),
-            // Course List
-            SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final course = courses[index];
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 12),
-                      child: _CourseCard(course: course),
-                    );
-                  },
-                  childCount: courses.length,
+                    SizedBox(height: 12),
+                  ],
                 ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: SizedBox(height: 20),
-            ),
-          ],
+              // Course List
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final course = courses[index];
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 12),
+                        child: _CourseCard(course: course),
+                      );
+                    },
+                    childCount: courses.length,
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: SizedBox(height: 20),
+              ),
+            ],
+          ),
         ),
       ),
     );
